@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+   
+    <head>
+           <title>FPiF</title>
+           
+           <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+           <script src= "https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script> 
+           <title>{% block title %}{% endblock %}</title>
+           
+           <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1" />
+           
+           <link rel="stylesheet" type= "text/css" href="{% static 'css/main.css' %}">
+           <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1" />
+           
+          <style>
+              ul {
+                list-style-type: none;
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+                background-color: #f10909;
+              }
+
+              li {
+                float: left;
+              }
+
+              li {
+                display: block;
+                color: white;
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+              }
+
+               
+
+              .nav-item {
+                background-color: #f10909;
+                font-size: 24px;
+                color: white;
+                text-align: center;
+                padding: 14px 16px; 
+
+              }
+
+              
+          </style>            
+     </head>
+     <body>
+
+     
+         <nav id="myDIV" class="navbar navbar-expand-lg navbar-dark bg-dark">
+          <ul class="navbar-nav">
+            <li>
+              <a class="nav-item active" href="{% url 'home_view' %}"> Hjem </a>
+            </li>
+            <li>
+              <a class="nav-item" id="salg_trainee_id" href="{% url 'salgstrainee_kontroll' %}"> Salgstrainee kontroll </a>
+            </li>
+            <li>
+              <a class="nav-item" id="1_linjekontroll_id" href="{% url 'første_linje_kontroll' %}"> 1.linje kontroll </a>
+            </li>
+          </ul>
+
+          <button class="navbar-toggler" id="btn" type="button" data-toggle="collapse" data-target="
+          #navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        
+          
+           
+        </nav>
+        <div class="container"
+             {% block content %}
+             
+             {% endblock %}
+        </div>
+        
+
+        
+        
+        <!--<script type="text/javascript" src="{% static 'js/cart.js' %}"></script>-->
+     </body>
+</html>

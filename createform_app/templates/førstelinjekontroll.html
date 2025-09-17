@@ -1,0 +1,227 @@
+{% extends "main.html" %}
+{% load static %}
+{% block content %}     
+    <body>     
+        {% for message in messages %}
+            <script type="text/javascript", style="font-size: 12;">            
+                alert("{{ message }}");
+            </script>
+        {% endfor %}     
+
+
+            
+        <form method="post" action="/første_linje_kontroll/" name="myForm" id="myform_1">
+            <fieldset style="padding:25px; border: solid; border-width: thin; width: fit-content; height:fit-content; border-color: #a8a8a8;">
+                <legend id="uttrekk" runat="server" visible="true" style="width: auto; margin-bottom: 0px; font-size: 18px;    "> Uttrekk til 1.linjekontroll </legend>
+                <p>  
+                    Velg kontrollperiode og aktuell forretning, deretter klikker du på Hent Uttrekk. Du trenger ikke å åpne filen som lastes ned.   
+                </p>
+                </br>
+
+                {% csrf_token %}                     
+                
+                {{ uttrekk_form.fradato.label_tag }} {{ uttrekk_form.fradato}}
+                {{ uttrekk_form.tildato.label_tag }} {{ uttrekk_form.tildato }}
+                {{ uttrekk_form.forretning.label_tag }} {{ uttrekk_form.forretning }}
+                
+                </br></br></br>
+                &#9888; Når du klikker på "Hent uttrekk", vil Microsoft Edge-nettleservindu automatisk lukkes 
+                <!--p> Nedlastningsstatistikk: <span id ="count">{{ click_count }}</span> </p-->
+                <button   class="btn btn-success" id="hent_uttrekk_btn" name="hent_uttrekk" style="background-color: red; float: right;" type="submit">Hent uttrekk</button> 
+            </fieldset>                  
+         </form> 
+        <br/>    
+        
+        <form method="post">
+            <fieldset style="padding:30px; border: solid; border-width: thin; width: fit-content; height: fit-content; border-color: #a8a8a8;" >
+            <legend id="prosess_data" ranat="server" visible="true" style="width: auto; margin-bottom: 0px;font-size: 18px;">Velg selger(e) og lag kontrollskjema</legend>
+            <style>
+                .image-size {
+                    width: 40px;
+                    height: 30px;
+                }
+            </style>
+            <p> <span style='font-size:20px;'><img sizes="12px" src="{% static 'images/dataprocessing.png' %}" alt="My Image" class="image-size"></span>  
+                Velg fem agentnummer og klikk på "Lag skjema"-knappen for å opprette  1.linjekontrollskjema
+            </br>
+            
+
+            </p>
+            {% csrf_token %}        
+            <div class="ui-tabs ui-widget ui-widget-content ui-corner-all">                           
+                <div class="dropdown">  
+                      
+                    <button class="btn btn-success dropdown-toggle"   
+                            style="background-color: rgb(142, 150, 155);"                        
+                            type="submit"
+                            name="Generate_agentnummer"
+                            id="multiSelectDropdown"
+                            data-bs-toggle="dropdown"> 
+                        Velg agentnumre
+                    </button>
+                    {% for field in data_form %}
+                        {{ field.errors }}
+                    {% endfor %}
+                    <ul class="dropdown-menu" 
+                        aria-labelledby="multiSelectDropdown"> 
+                        <li> {{ data_form.listbox }} </li>          
+                    </ul> &nbsp; &nbsp;
+                    <button  style="background-color: red; float: right;" class="btn btn-primary" type="submit">Lag skjema</button>
+                </div>  
+            </div> 
+            
+            <script> 
+                const chBoxes = 
+                    document.querySelectorAll('.dropdown-menu input[type="checkbox"]'); 
+                const dpBtn = 
+                    document.getElementById('multiSelectDropdown'); 
+                let mySelectedListItems = []; 
+        
+                function handleCB() { 
+                    mySelectedListItems = []; 
+                    let mySelectedListItemsText = ''; 
+        
+                    chBoxes.forEach((checkbox) => { 
+                        if (checkbox.checked) { 
+                            mySelectedListItems.push(checkbox.value); 
+                            mySelectedListItemsText += checkbox.value + '\n'; 
+                        } 
+                    });         
+                    dpBtn.innerText = 
+                        mySelectedListItems.length > 0 
+                            ? mySelectedListItemsText.slice(0, -2) : 'Velg agentnummer'; 
+                }         
+                chBoxes.forEach((checkbox) => { 
+                    checkbox.addEventListener('change', handleCB); 
+                }); 
+            </script>
+
+            </br>
+            </br>
+            <style>
+                .image-size-2 {
+                    width: 40px;
+                    height: 30px;
+                }
+            </style>
+            {% if not agentnr %}
+            
+            <p>              
+             <img src="{% static 'images/what.png' %}" alt="what is" class="image-size-2"> 
+             Det vil ikke være mulig å velge agentnummer før du har hentet uttrekket i boksen over.
+            </p>
+            {% endif %}
+            </fieldset>     
+            
+        </form>
+        <br/>
+         
+
+        <form method="post" id="yourForm" action="/første_linje_kontroll/">             
+            <fieldset style="padding:30px; border: solid; border-width: thin; width: fit-content; height: fit-content; border-color: #a8a8a8;" >
+                <legend id="opprete_e-post" ranat="server" visible="true" style="width: auto; margin-bottom: 0px;font-size: 18px;"> Opprette e-post til Franchisekvalitet </legend>
+                {% csrf_token %}
+                
+                {{ opprett_epost_form.Velg_en_fil.label_tag }} {{ opprett_epost_form.Velg_en_fil}}
+                
+                <button 
+                    class="btn btn-primary" 
+                    style="background-color: red; float: right;" 
+                    type="submit" 
+                    data-bs-toggle="modal" 
+                    data-bs-target="#staticBackdrop">
+                    Opprett e-post 
+                </button>                          
+            </fieldset>   
+            <!-- jQuery (ensure it is included before Bootstrap) -->
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+            <!-- Bootstrap JS -->
+            <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+            <div class="modal fade modal-auto-clear"                  
+                id="staticBackdrop" 
+                data-bs-backdrop="static"
+                data-bs-keyboard="false" 
+                tabindex="-1" 
+                role="dialog"
+                aria-labelledby="staticBackdropLabel" 
+                aria-hidden="true">
+
+                <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div id='TheBodyContent' class="modal-body">
+                        ⚠ Husk å korrigere og lagre skjemaet før du laster det opp!
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" 
+                            class="btn btn-secondary" 
+                            data-bs-dismiss="modal"
+                            style="background-color: red; float: right;">                             
+                            Lukkes
+                        </button>
+
+                        <button id="getAnsattNavnButton"
+                            name="get_ansattnavn" 
+                            class="btn btn-primary getansate" 
+                            style="background-color: red; float: right;" 
+                            value="Get ansatte" 
+                            data-bs-dismiss="modal"
+                            type="submit"> 
+                            OK 
+                        </button>
+                    </div>
+                </div>
+                </div>
+            </div>  
+
+            <script>
+                $(document).ready(function() {
+                var buttonClicked = false; // Flag to check if the button is clicked
+
+                // Handle the button click event
+                $('#getAnsattNavnButton').click(function() {
+                    buttonClicked = true; // Set the flag to true when the button is clicked
+                });
+
+                // Handle the form submission
+                $('#yourForm').submit(function(event) {
+                    event.preventDefault(); // Prevent the form from submitting normally
+
+                    // Modify the form data only if the button is clicked
+                    var formData = $(this).serializeArray();
+                    if (buttonClicked) {
+                        formData.push({ name: 'get_ansattnavn', value: 'Get ansatte' });
+                    }
+
+                    $.ajax({
+                        type: 'POST',
+                        url: '{% url "første_linje_kontroll" %}',
+                        data: formData,  // Send the modified form data
+                        success: function(response) {
+                            // Handle the successful response here
+                            if (response.trigger_button) {
+                                $('#getAnsattNavnButton').click(); // Trigger the click event on the specified button
+                            }
+                        },
+                        error: function(error) {
+                            // Handle any errors that occur during the AJAX request
+                        }
+                    });
+                });
+            });
+            </script>
+        </form>
+
+        <form method="post">
+            <button class="help btn første linje kontroll" style="background-color: red; float: right;" type="button"> Hjelpe </button> 
+        
+        </form>
+         
+    </body>
+ {% endblock %}
+
+
+

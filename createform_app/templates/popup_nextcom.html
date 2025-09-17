@@ -1,0 +1,46 @@
+{% extends "main.html" %}
+{% load static %}
+{% block content %} 
+
+
+<head>
+    <title>Pop-up List</title>
+</head>
+<body>
+
+    <form id="itemForm" method="POST" ">
+        <ul>
+         
+            <li>
+                <input type="radio" id="id_item" name="selected_item" value="Kassa">
+                <label for="item_id">kassa</label><br>
+            </li>
+         
+        </ul>
+        {% csrf_token %}
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        // JavaScript code for pop-up behavior
+        // You can use a library like jQuery or write vanilla JavaScript for the pop-up behavior.
+        // Example using an alert for demonstration purposes.
+        document.getElementById('itemForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            const selectedItemId = formData.get('selected_item');
+            alert('You selected item with ID ' + selectedItemId);
+            // You can perform an Ajax request here to send the selected item to the backend.
+            // Example:
+            // fetch('/myapp/save_selected_item/', {
+            //     method: 'POST',
+            //     body: formData,
+            // }).then(response => {
+            //     // Handle response
+            // });
+        });
+    </script>
+
+</body>
+{% endblock %}
